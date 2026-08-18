@@ -41,5 +41,5 @@ Algumas matérias têm repositório próprio, com histórico de commits dedicado
 
 ## Sobre
 
-Danilo Neto — Engenharia de Computação, UTFPR.
-Estagiário no Parque Tecnológico de Pato Branco.
+Danilo Pietrobon Neto — Engenharia de Computação, UTFPR.
+
