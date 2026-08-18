@@ -1,0 +1,9 @@
+.MODEL MyBJT AKO: 2N2222 (Bf=100)
+
+.include pot.sub
+
+.lib SpiceModel_Regulators.mod
+
+.lib SpiceModel_LM358.mod
+.lib SpiceModel_TL084.mod
+.lib SpiceModel_OPA134.mod

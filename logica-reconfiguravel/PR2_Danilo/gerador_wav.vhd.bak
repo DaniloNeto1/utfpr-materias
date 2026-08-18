@@ -1,0 +1,72 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use ieee.math_real.all;
+
+entity gerador_wav is
+    port (
+        clk_base : in  std_logic;
+        sw_freq  : in  std_logic; -- SW0: 0=200Hz, 1=320Hz
+        sw_wave  : in  std_logic; -- SW9: 0=Quadrada, 1=Wav4
+        dac_out  : out std_logic_vector(7 downto 0)
+    );
+end entity gerador_wav;
+
+architecture comportamento of gerador_wav is
+    type rom_type is array (0 to 255) of integer range 0 to 255;
+    
+    -- Função que calcula os pontos da Onda 4 (Cosseno Invertido)
+    function cria_onda4 return rom_type is
+        variable rom : rom_type;
+        variable y : real;
+    begin
+        for i in 0 to 255 loop
+            -- Equação para gerar a curva parabólica invertida (Onda 4)
+            y := 127.5 + 127.5 * cos(MATH_2_PI * real(i) / 256.0);
+            rom(i) := integer(round(y));
+        end loop;
+        return rom;
+    end function;
+    
+    constant LUT_ONDA4 : rom_type := cria_onda4;
+    signal indice : integer range 0 to 255 := 0;
+    
+    -- Sinais de clock divididos
+    signal clk_200hz_base, clk_320hz_base : std_logic;
+    signal clk_ativo : std_logic;
+
+    -- Divisores calculados: 50MHz / (2 * Freq * 256)
+    -- 200 Hz: 50.000.000 / (2 * 51200) = 488
+    -- 320 Hz: 50.000.000 / (2 * 81920) = 305
+begin
+    -- Instanciando divisores com Generics
+    div_200: entity work.divisor_clock generic map(max_count => 488) port map(clk_base, clk_200hz_base);
+    div_320: entity work.divisor_clock generic map(max_count => 305) port map(clk_base, clk_320hz_base);
+
+    -- Mux do Clock
+    clk_ativo <= clk_200hz_base when sw_freq = '0' else clk_320hz_base;
+
+    -- Varredura do Indice e Saida
+    process(clk_ativo)
+    begin
+        if rising_edge(clk_ativo) then
+            if indice = 255 then
+                indice <= 0;
+            else
+                indice <= indice + 1;
+            end if;
+            
+            if sw_wave = '0' then
+                -- Onda Quadrada
+                if indice < 128 then
+                    dac_out <= "11111111";
+                else
+                    dac_out <= "00000000";
+                end if;
+            else
+                -- Onda 4
+                dac_out <= std_logic_vector(to_unsigned(LUT_ONDA4(indice), 8));
+            end if;
+        end if;
+    end process;
+end architecture comportamento;

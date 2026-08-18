@@ -1,0 +1,2 @@
+../Core/Src/temp_sensor.c:83:9:temp_get	2
+../Core/Src/temp_sensor.c:131:6:task_temp	4

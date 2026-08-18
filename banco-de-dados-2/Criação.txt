@@ -1,0 +1,70 @@
+
+CREATE TABLE Cliente (
+    cpf CHAR(11) PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone1 VARCHAR(15) NOT NULL,
+    telefone2 VARCHAR(15),
+    telefone3 VARCHAR(15)
+);
+
+
+CREATE TABLE Funcionario (
+    id_funcionario SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE TipoFinanciamento (
+    id_tipo SERIAL PRIMARY KEY,
+    descricao VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Funcionario_TipoFinanciamento (
+    id_funcionario INT PRIMARY KEY,
+    id_tipo INT NOT NULL,
+    FOREIGN KEY (id_funcionario) REFERENCES Funcionario(id_funcionario),
+    FOREIGN KEY (id_tipo) REFERENCES TipoFinanciamento(id_tipo)
+);
+
+
+CREATE TABLE Financiamento (
+    id_financiamento SERIAL PRIMARY KEY,
+    descricao_plano VARCHAR(100) NOT NULL,
+    num_parcelas INT NOT NULL,
+    valor_parcela DECIMAL(10,2) NOT NULL,
+    cpf_cliente CHAR(11) NOT NULL,
+    id_tipo INT NOT NULL,
+    FOREIGN KEY (cpf_cliente) REFERENCES Cliente(cpf),
+    FOREIGN KEY (id_tipo) REFERENCES TipoFinanciamento(id_tipo)
+);
+
+
+CREATE TABLE Carro (
+    id_carro SERIAL PRIMARY KEY,
+    modelo VARCHAR(100) NOT NULL,
+    cor VARCHAR(50),
+    ano INT
+);
+
+
+CREATE TABLE Compra (
+    id_compra SERIAL PRIMARY KEY,
+    data DATE NOT NULL,
+    valor DECIMAL(10,2) NOT NULL,
+    id_funcionario INT NOT NULL,
+    cpf_cliente CHAR(11) NOT NULL,
+    id_carro INT NOT NULL,
+    FOREIGN KEY (id_funcionario) REFERENCES Funcionario(id_funcionario),
+    FOREIGN KEY (cpf_cliente) REFERENCES Cliente(cpf),
+    FOREIGN KEY (id_carro) REFERENCES Carro(id_carro)
+);
+
+
+CREATE TABLE PagamentoCompra (
+    id_compra INT NOT NULL,
+    data_pagamento DATE NOT NULL,
+    valor_pagamento DECIMAL(10,2),
+    PRIMARY KEY (id_compra, data_pagamento),
+    FOREIGN KEY (id_compra) REFERENCES Compra(id_compra)
+);
+

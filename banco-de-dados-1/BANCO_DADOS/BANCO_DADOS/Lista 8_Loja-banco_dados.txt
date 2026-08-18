@@ -1,0 +1,151 @@
+/*Compile isso primeiro*/
+drop table Cliente cascade;
+drop table Produto cascade;
+drop table Fabricante cascade;
+drop table NotaFiscal cascade;
+drop table Itens cascade;
+
+
+create table cliente(
+	PKCli	Integer not null Primary Key,
+	NomeCli		Varchar(40) not null,
+	EndCli		Varchar(40) not null	
+	);
+
+create table fabricante(
+	PKFab		Integer not null Primary Key,
+	NomeFab		Varchar(40) not null,
+	EndFab	Varchar(40) not null,
+	FoneFab	Varchar(14) not null,
+	CNPJ		char(17) not null
+	);
+
+	commit;
+	
+create table produto(
+	PKProd	Integer not null Primary Key,
+	NomeProd		Varchar(40) not null,
+	Cor		Varchar(14) not null,
+	Voltagem	Integer,
+	FKFab Integer not null,
+	Foreign Key(FKFab) REFERENCES Fabricante (PKFab)
+	);
+	
+create table NotaFiscal(
+	PKNota	Integer not null Primary Key,
+	data 	date,
+	ValorTotal 	numeric(8,2),
+	FKCli 		Integer not null,
+	Foreign Key(FKCli) REFERENCES Cliente (PKCli)
+	);
+	
+create table Itens(
+	QuantItens 	integer,
+	Desconto 		numeric(6,2),
+	ValorUnitario numeric(6,2),
+	FKNota 		Integer not null,
+	FKProd 		Integer not null,
+	Foreign Key(FKNota) REFERENCES NotaFiscal (PKNota),	
+	Foreign Key(FKProd) REFERENCES Produto (PKProd)
+	);
+
+
+
+ insert into cliente values (1,'Mary da Penha','Rua das Caetanas 527');
+ insert into cliente values (2,'Malu La Vie','Rua das Ostras 237');
+ insert into cliente values (3,'Louvamir De Los Libres','Av Ginete 1527');
+ insert into cliente values (4,'Jakson La Febre','Alameda do mel 113');
+ insert into cliente values (5,'Juraci Le Pierre','Boqueirao do Tigre 266');
+commit;
+
+insert into fabricante values (1,'Toyota','Rua das aves de pena','14239878',2342642394);
+insert into fabricante values (2,'Morgota','Rua facas','14239878',3523543);
+insert into fabricante values (3,'Bergamota','Rua dos Bois com as Cordas','14239878',2365764745);
+insert into fabricante values (4,'Jota','Rua Ja Sinto Pena','14239878',12423645856);
+insert into fabricante values (5,'Kokota','Visolino','14239878',697879564536);
+insert into fabricante values (6,'Dakota','Rua das Ventanias','14239878',45746853568);
+commit;
+
+insert into produto values (1,'Amortecedor','Preto',110,2);
+insert into produto values (2,'Borracha de bicicleta','Preto',220,1);
+insert into produto values (3,'Cordao de veludo','Amarelo',110,2);
+insert into produto values (4,'Pino central traseiro','Azul',110,4);
+insert into produto values (5,'Jalapuxa da alavanca','Verde',220,4);
+insert into produto values (6,'Larapemba de Jangada','Roxa',220,1);
+commit;
+ 
+insert into NotaFiscal values (1,'01/01/2024', 550,3);
+insert into NotaFiscal values (2,'10/02/2024', 1324.00,2);
+insert into NotaFiscal values (3,'12/02/2024', 2423.15,2);
+insert into NotaFiscal values (4,'10/02/2024', 34334.88,4);
+insert into NotaFiscal values (5,'11/02/2024', 9837.79,1);
+commit;
+
+ insert into Itens values (1, 45, 502.00, 2, 3);
+ insert into Itens values (2, 345, 2238.00,  1, 1);
+ insert into Itens values (3, 775, 2092.00, 1, 2);
+ insert into Itens values (4, 34, 3338.00,  3, 1);
+ insert into Itens values (5, 57, 333.00,  4, 5);
+ insert into Itens values (6, 47, 560,  2, 4);
+ insert into Itens values (7, 88, 5066.45,  1, 3);
+ insert into Itens values (8, 233, 9383.64,  4, 2);
+ insert into Itens values (9, 663, 9322.57,  5, 3);
+ commit;
+
+
+Operações de geração de dados para essas tabelas: 
+
+- Faça um insert que lance novas notas fiscais na tabela NotaFiscal, considerando: 
+* Altere a tabela para que sua chave seja auto-incrementada (bastaria alterar o tipo para serial? Ou essa alteração não é permitida e, nesse caso, pq?)
+* O atributo valor deve receber um valor randômico entre 1 e 50mil
+* a data deve receber um valor aleatório de algum dos dias desde o início do ano até agora
+
+- Faça um insert similar para povoar a tabela Itens da NotaFiscal. Desta vez, considere: 
+* As chaves estrangeiras de NotaFiscal e de Produto são escolhidas aleatoriamente, mas apenas entre as existentes nas respectivas tabelas. 
+* A quantidade de itens, o desconto e o valor unitário são escolhidos dentro de um intervalo predefinido. 
+
+
+Operacoes basicas de cruzamento de dados: 
+
+- 	Retorne todos os itens alocados a uma dada NF
+-	Retorne a quantidade de itens alocados a uma dada NF
+- 	Implemente uma consulta que, para cada nota fiscal, retorne o valor total da nota, com base no somatorio dos valores dos itens da nota. 
+- Sobre a afirmativa: "O cálculo da consulta anterior poderia ser usado para atualizar o atributo Valor_Total, da tabela Nota_Fiscal". Vc concorda? Discorda? Justifique. 
+- 	Retorne a quantidade de unidades de produtos alocados a uma dada NF
+- 	Retorne a quantidade de unidades de produtos alocados a cada NF
+- 	Retorne o nome dos clientes que compraram mais de x unidades de produtos
+- 	Retorne o nome dos clientes para os quais foi concedido um montante y de desconto
+- 	Retorne o valor total das compras de cada cliente
+-	Retorne o valor total das compras de cada cliente, mas restrinja a consulta a determinado período
+-	Retorne o valor total das compras de cada cliente, mas restrinja a consulta a determinado período e só considere como resultado válido os clientes que compraram um montante maior do que 10 mil
+- Implemente consultas adicionais que explorem os conceitos vistos na primeira parte da disciplina. 
+
+
+
+Operações com UNION e DIFFERENCE e INTERSECTION:
+
+ 	Retorne o nome dos fabricantes que não produzem nenhum produto e de clientes que nunca compraram. 
+ 	Retorne o nome dos fabricantes que produzem algum produto e de clientes que algum dia compraram
+ 	Retorne o nome dos fabricantes que produzem algum produto e de clientes que algum dia compraram. Caso o fabricante e o cliente possuam o mesmo nome, duas consultas devem ser implementadas, uma apresentando os nomes duplicados, e outra não. 
+ 	Faça a união de duas consultas. A primeira deve retornar o número de todas as notas sendo cada um acompanhado pelo nome do respectivo cliente. Já a segunda consulta deve retornar todos os código de produto, acompanhados do respectivo nome deste produto. 
+ 	Retorne o número das notas fiscais que foram abertas, mas que ainda não possuem nenhum item alocado.  
+ 	Retorne o número das notas fiscais e do cliente da nota. Exclua da consulta aquelas notas que não possuem nenhum item alocado.
+ 	Retorne o nome dos clientes que compraram entre x e y unidades de produtos. Implemente a consulta com e sem usar união. 
+ 	Retorne o nome dos clientes e dos fabricantes. O cliente deve ter comprado ao menos uma vez e o produto deve ter sido alocado a ao menos uma nota fiscal. 
+	Retorne o número das notas fiscais cujo valor coincide exatamente com o valor de alguma outra nota
+
+
+
+
+
+Operações com JOINS: 
+
+ 	Retorne o nome e o endereço do fabricante e o nome dos produtos que ele produz. Se não fabrica nenhum produto, o fabricante nao deve ser mostrado
+ 	Retorne o nome e o endereço de todos os fabricantes e o nome dos produtos que ele eventualmente produz. 
+ 	Retorne o nome e o endereço de todos os fabricantes e o nome dos produtos que ele eventualmente produz. Implemente usando full join e explique se houve alguma diferença em relaçao à abordagem usada para implementar o SQL anterior. 
+ 	Retorne uma lista com os nomes de todos os clientes e o número das notas fiscais que porventura tenham sido lançadas em seu nome. O 'porventura' implica que mesmo que nenhuma ota tenha sido lançada, a consulta deve ainda assim retornar o cliente 
+ 	Retorne uma lista com os nomes dos clientes para os quais uma nota fiscal tenha sido lançada.
+ 	Retorne uma lista com os nomes dos clientes para os quais uma nota fiscal tenha sido lançada no último ano.
+
+Teste o uso de cada tipo de join, em cada um dos SQL acima. Substitua os joins, altere a ordem da junção e interprete os resultados.  
+

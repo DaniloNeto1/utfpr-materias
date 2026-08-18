@@ -1,0 +1,8 @@
+clear all; close all;;
+n=0:2047 %vetor com 2048 pontos;
+fs=8000; %freq. Amostragem de 8000 Hz;
+t=n*1/fs; %vetor de instantes de tempo de amostragem
+x=sin(2*pi*100*t); %senóide de 100Hz amostrado à 8kHz
+plot(x);
+y=fft(x);
+%plote y adequadamente

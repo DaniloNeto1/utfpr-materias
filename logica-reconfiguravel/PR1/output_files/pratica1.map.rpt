@@ -1,0 +1,914 @@
+Analysis & Synthesis report for pratica1
+Mon May 25 23:43:25 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Parameter Settings for User Entity Instance: pratica1:U_PRATICA
+ 11. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|divisor:U_DIV
+ 12. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP
+ 13. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D2
+ 14. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D1
+ 15. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D0
+ 16. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_H3
+ 17. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H5
+ 18. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H4
+ 19. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H2
+ 20. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H1
+ 21. Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H0
+ 22. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0
+ 23. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0
+ 24. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0
+ 25. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2
+ 26. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0
+ 27. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1
+ 28. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod1
+ 29. Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div0
+ 30. lpm_mult Parameter Settings by Entity Instance
+ 31. Port Connectivity Checks: "pratica1:U_PRATICA|mux_resultado:MUX_H3"
+ 32. Post-Synthesis Netlist Statistics for Top Partition
+ 33. Elapsed Time Per Partition
+ 34. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon May 25 23:43:25 2026       ;
+; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                      ; pratica1                                    ;
+; Top-level Entity Name              ; top_level                                   ;
+; Family                             ; MAX 10                                      ;
+; Total logic elements               ; 206                                         ;
+;     Total combinational functions  ; 206                                         ;
+;     Dedicated logic registers      ; 0                                           ;
+; Total registers                    ; 0                                           ;
+; Total pins                         ; 52                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
+; UFM blocks                         ; 0                                           ;
+; ADC blocks                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C7G     ;                    ;
+; Top-level entity name                                            ; top_level          ; pratica1           ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                       ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                   ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+; pratica1.vhd                     ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/pratica1.vhd                                    ;         ;
+; output_files/top_level.vhd       ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd                      ;         ;
+; dec7.vhd                         ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/dec7.vhd                                        ;         ;
+; divisor.vhd                      ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/divisor.vhd                                     ;         ;
+; exponenciador.vhd                ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd                               ;         ;
+; mux_resultado.vhd                ; yes             ; User VHDL File               ; C:/UTFPR/Logica Reconfiguravel/mux_resultado.vhd                               ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_divide.tdf          ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/abs_divider.inc         ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/sign_div_unsign.inc     ;         ;
+; aglobal201.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/aglobal201.inc          ;         ;
+; db/lpm_divide_6kl.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_6kl.tdf                           ;         ;
+; db/sign_div_unsign_5kh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/sign_div_unsign_5kh.tdf                      ;         ;
+; db/alt_u_div_kee.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_kee.tdf                            ;         ;
+; db/add_sub_t3c.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/add_sub_t3c.tdf                              ;         ;
+; db/add_sub_u3c.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/add_sub_u3c.tdf                              ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf            ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_add_sub.inc         ;         ;
+; multcore.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.inc            ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/bypassff.inc            ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altshift.inc            ;         ;
+; multcore.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.tdf            ;         ;
+; csa_add.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/csa_add.inc             ;         ;
+; mpar_add.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.inc            ;         ;
+; muleabz.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/muleabz.inc             ;         ;
+; mul_lfrg.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mul_lfrg.inc            ;         ;
+; mul_boothc.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mul_boothc.inc          ;         ;
+; alt_ded_mult.inc                 ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_ded_mult.inc        ;         ;
+; alt_ded_mult_y.inc               ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_ded_mult_y.inc      ;         ;
+; dffpipe.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/dffpipe.inc             ;         ;
+; mpar_add.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.tdf            ;         ;
+; lpm_add_sub.tdf                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_add_sub.tdf         ;         ;
+; addcore.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/addcore.inc             ;         ;
+; look_add.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/look_add.inc            ;         ;
+; alt_stratix_add_sub.inc          ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_stratix_add_sub.inc ;         ;
+; db/add_sub_8mg.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/add_sub_8mg.tdf                              ;         ;
+; db/add_sub_9mg.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/add_sub_9mg.tdf                              ;         ;
+; altshift.tdf                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altshift.tdf            ;         ;
+; db/lpm_divide_25o.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_25o.tdf                           ;         ;
+; db/abs_divider_4dg.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/abs_divider_4dg.tdf                          ;         ;
+; db/alt_u_div_ske.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_ske.tdf                            ;         ;
+; db/lpm_abs_8b9.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_8b9.tdf                              ;         ;
+; db/lpm_divide_3sl.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_3sl.tdf                           ;         ;
+; db/lpm_divide_fbo.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_fbo.tdf                           ;         ;
+; db/abs_divider_kbg.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/abs_divider_kbg.tdf                          ;         ;
+; db/alt_u_div_she.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_she.tdf                            ;         ;
+; db/lpm_abs_o99.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_o99.tdf                              ;         ;
+; db/lpm_divide_ibo.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_ibo.tdf                           ;         ;
+; db/abs_divider_nbg.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/abs_divider_nbg.tdf                          ;         ;
+; db/alt_u_div_2ie.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_2ie.tdf                            ;         ;
+; db/lpm_abs_r99.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_r99.tdf                              ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                                                                                                                               ;
++---------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+; Resource                                    ; Usage                                                                                                                                       ;
++---------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+; Estimated Total logic elements              ; 206                                                                                                                                         ;
+;                                             ;                                                                                                                                             ;
+; Total combinational functions               ; 206                                                                                                                                         ;
+; Logic element usage by number of LUT inputs ;                                                                                                                                             ;
+;     -- 4 input functions                    ; 54                                                                                                                                          ;
+;     -- 3 input functions                    ; 69                                                                                                                                          ;
+;     -- <=2 input functions                  ; 83                                                                                                                                          ;
+;                                             ;                                                                                                                                             ;
+; Logic elements by mode                      ;                                                                                                                                             ;
+;     -- normal mode                          ; 142                                                                                                                                         ;
+;     -- arithmetic mode                      ; 64                                                                                                                                          ;
+;                                             ;                                                                                                                                             ;
+; Total registers                             ; 0                                                                                                                                           ;
+;     -- Dedicated logic registers            ; 0                                                                                                                                           ;
+;     -- I/O registers                        ; 0                                                                                                                                           ;
+;                                             ;                                                                                                                                             ;
+; I/O pins                                    ; 52                                                                                                                                          ;
+;                                             ;                                                                                                                                             ;
+; Embedded Multiplier 9-bit elements          ; 0                                                                                                                                           ;
+;                                             ;                                                                                                                                             ;
+; Maximum fan-out node                        ; pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2|lpm_divide_25o:auto_generated|abs_divider_4dg:divider|alt_u_div_ske:divider|op_21~16 ;
+; Maximum fan-out                             ; 22                                                                                                                                          ;
+; Total fan-out                               ; 646                                                                                                                                         ;
+; Average fan-out                             ; 2.08                                                                                                                                        ;
++---------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                                                       ;
++------------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                           ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                                                                                      ; Entity Name         ; Library Name ;
++------------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |top_level                                           ; 206 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 52   ; 0            ; 0          ; |top_level                                                                                                                                                               ; top_level           ; work         ;
+;    |pratica1:U_PRATICA|                              ; 206 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA                                                                                                                                            ; pratica1            ; work         ;
+;       |dec7:DEC_H0|                                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|dec7:DEC_H0                                                                                                                                ; dec7                ; work         ;
+;       |dec7:DEC_H1|                                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|dec7:DEC_H1                                                                                                                                ; dec7                ; work         ;
+;       |dec7:DEC_H2|                                  ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|dec7:DEC_H2                                                                                                                                ; dec7                ; work         ;
+;       |dec7:DEC_H4|                                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|dec7:DEC_H4                                                                                                                                ; dec7                ; work         ;
+;       |dec7:DEC_H5|                                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|dec7:DEC_H5                                                                                                                                ; dec7                ; work         ;
+;       |divisor:U_DIV|                                ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV                                                                                                                              ; divisor             ; work         ;
+;          |lpm_divide:Div0|                           ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0                                                                                                              ; lpm_divide          ; work         ;
+;             |lpm_divide_3sl:auto_generated|          ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0|lpm_divide_3sl:auto_generated                                                                                ; lpm_divide_3sl      ; work         ;
+;                |sign_div_unsign_5kh:divider|         ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0|lpm_divide_3sl:auto_generated|sign_div_unsign_5kh:divider                                                    ; sign_div_unsign_5kh ; work         ;
+;                   |alt_u_div_kee:divider|            ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0|lpm_divide_3sl:auto_generated|sign_div_unsign_5kh:divider|alt_u_div_kee:divider                              ; alt_u_div_kee       ; work         ;
+;          |lpm_divide:Mod0|                           ; 11 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0                                                                                                              ; lpm_divide          ; work         ;
+;             |lpm_divide_6kl:auto_generated|          ; 11 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0|lpm_divide_6kl:auto_generated                                                                                ; lpm_divide_6kl      ; work         ;
+;                |sign_div_unsign_5kh:divider|         ; 11 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0|lpm_divide_6kl:auto_generated|sign_div_unsign_5kh:divider                                                    ; sign_div_unsign_5kh ; work         ;
+;                   |alt_u_div_kee:divider|            ; 11 (10)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0|lpm_divide_6kl:auto_generated|sign_div_unsign_5kh:divider|alt_u_div_kee:divider                              ; alt_u_div_kee       ; work         ;
+;                      |add_sub_u3c:add_sub_1|         ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0|lpm_divide_6kl:auto_generated|sign_div_unsign_5kh:divider|alt_u_div_kee:divider|add_sub_u3c:add_sub_1        ; add_sub_u3c         ; work         ;
+;       |exponenciador:U_EXP|                          ; 144 (9)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP                                                                                                                        ; exponenciador       ; work         ;
+;          |lpm_divide:Div1|                           ; 39 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1                                                                                                        ; lpm_divide          ; work         ;
+;             |lpm_divide_fbo:auto_generated|          ; 39 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1|lpm_divide_fbo:auto_generated                                                                          ; lpm_divide_fbo      ; work         ;
+;                |abs_divider_kbg:divider|             ; 39 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1|lpm_divide_fbo:auto_generated|abs_divider_kbg:divider                                                  ; abs_divider_kbg     ; work         ;
+;                   |alt_u_div_she:divider|            ; 39 (39)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1|lpm_divide_fbo:auto_generated|abs_divider_kbg:divider|alt_u_div_she:divider                            ; alt_u_div_she       ; work         ;
+;          |lpm_divide:Mod0|                           ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0                                                                                                        ; lpm_divide          ; work         ;
+;             |lpm_divide_25o:auto_generated|          ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0|lpm_divide_25o:auto_generated                                                                          ; lpm_divide_25o      ; work         ;
+;                |abs_divider_4dg:divider|             ; 15 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0|lpm_divide_25o:auto_generated|abs_divider_4dg:divider                                                  ; abs_divider_4dg     ; work         ;
+;                   |alt_u_div_ske:divider|            ; 15 (15)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0|lpm_divide_25o:auto_generated|abs_divider_4dg:divider|alt_u_div_ske:divider                            ; alt_u_div_ske       ; work         ;
+;          |lpm_divide:Mod2|                           ; 67 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2                                                                                                        ; lpm_divide          ; work         ;
+;             |lpm_divide_25o:auto_generated|          ; 67 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2|lpm_divide_25o:auto_generated                                                                          ; lpm_divide_25o      ; work         ;
+;                |abs_divider_4dg:divider|             ; 67 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2|lpm_divide_25o:auto_generated|abs_divider_4dg:divider                                                  ; abs_divider_4dg     ; work         ;
+;                   |alt_u_div_ske:divider|            ; 67 (67)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2|lpm_divide_25o:auto_generated|abs_divider_4dg:divider|alt_u_div_ske:divider                            ; alt_u_div_ske       ; work         ;
+;          |lpm_mult:Mult0|                            ; 14 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0                                                                                                         ; lpm_mult            ; work         ;
+;             |multcore:mult_core|                     ; 14 (6)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core                                                                                      ; multcore            ; work         ;
+;                |mpar_add:padder|                     ; 8 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder                                                                      ; mpar_add            ; work         ;
+;                   |lpm_add_sub:adder[0]|             ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]                                                 ; lpm_add_sub         ; work         ;
+;                      |add_sub_8mg:auto_generated|    ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]|add_sub_8mg:auto_generated                      ; add_sub_8mg         ; work         ;
+;                   |mpar_add:sub_par_add|             ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add                                                 ; mpar_add            ; work         ;
+;                      |lpm_add_sub:adder[0]|          ; 4 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add|lpm_add_sub:adder[0]                            ; lpm_add_sub         ; work         ;
+;                         |add_sub_9mg:auto_generated| ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add|lpm_add_sub:adder[0]|add_sub_9mg:auto_generated ; add_sub_9mg         ; work         ;
+;       |mux_resultado:MUX_D0|                         ; 13 (13)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|mux_resultado:MUX_D0                                                                                                                       ; mux_resultado       ; work         ;
+;       |mux_resultado:MUX_D1|                         ; 5 (5)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |top_level|pratica1:U_PRATICA|mux_resultado:MUX_D1                                                                                                                       ; mux_resultado       ; work         ;
++------------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 0     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; No         ; |top_level|pratica1:U_PRATICA|exponenciador:U_EXP|res[5]      ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top_level|pratica1:U_PRATICA|mux_resultado:MUX_D0|out_mux[0] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top_level|pratica1:U_PRATICA|mux_resultado:MUX_D0|out_mux[2] ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top_level|pratica1:U_PRATICA|mux_resultado:MUX_D1|out_mux[2] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------+
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA ;
++----------------+-------+----------------------------------------+
+; Parameter Name ; Value ; Type                                   ;
++----------------+-------+----------------------------------------+
+; n              ; 3     ; Signed Integer                         ;
++----------------+-------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|divisor:U_DIV ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; n              ; 3     ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP ;
++----------------+-------+------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                       ;
++----------------+-------+------------------------------------------------------------+
+; n              ; 3     ; Signed Integer                                             ;
++----------------+-------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D2 ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; w              ; 4     ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D1 ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; w              ; 4     ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_D0 ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; w              ; 4     ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|mux_resultado:MUX_H3 ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; w              ; 7     ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H5 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; w              ; 3     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H4 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; w              ; 3     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H2 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; w              ; 4     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H1 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; w              ; 4     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: pratica1:U_PRATICA|dec7:DEC_H0 ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; w              ; 4     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0 ;
++------------------------+----------------+---------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                    ;
++------------------------+----------------+---------------------------------------------------------+
+; LPM_WIDTHN             ; 3              ; Untyped                                                 ;
+; LPM_WIDTHD             ; 3              ; Untyped                                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                 ;
+; CBXI_PARAMETER         ; lpm_divide_6kl ; Untyped                                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                          ;
++------------------------+----------------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0 ;
++------------------------------------------------+----------+--------------------------------------------+
+; Parameter Name                                 ; Value    ; Type                                       ;
++------------------------------------------------+----------+--------------------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY                                 ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY                               ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE                               ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE                             ;
+; LPM_WIDTHA                                     ; 3        ; Untyped                                    ;
+; LPM_WIDTHB                                     ; 3        ; Untyped                                    ;
+; LPM_WIDTHP                                     ; 6        ; Untyped                                    ;
+; LPM_WIDTHR                                     ; 6        ; Untyped                                    ;
+; LPM_WIDTHS                                     ; 1        ; Untyped                                    ;
+; LPM_REPRESENTATION                             ; UNSIGNED ; Untyped                                    ;
+; LPM_PIPELINE                                   ; 0        ; Untyped                                    ;
+; LATENCY                                        ; 0        ; Untyped                                    ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped                                    ;
+; INPUT_B_IS_CONSTANT                            ; NO       ; Untyped                                    ;
+; USE_EAB                                        ; OFF      ; Untyped                                    ;
+; MAXIMIZE_SPEED                                 ; 5        ; Untyped                                    ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped                                    ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped                                    ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K                        ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped                                    ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped                                    ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped                                    ;
+; CBXI_PARAMETER                                 ; NOTHING  ; Untyped                                    ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped                                    ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped                                    ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped                                    ;
++------------------------------------------------+----------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0 ;
++------------------------+----------------+---------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                          ;
++------------------------+----------------+---------------------------------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                                                       ;
+; LPM_WIDTHD             ; 32             ; Untyped                                                       ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                       ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                       ;
+; CBXI_PARAMETER         ; lpm_divide_25o ; Untyped                                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                ;
++------------------------+----------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2 ;
++------------------------+----------------+---------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                          ;
++------------------------+----------------+---------------------------------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                                                       ;
+; LPM_WIDTHD             ; 32             ; Untyped                                                       ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                       ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                       ;
+; CBXI_PARAMETER         ; lpm_divide_25o ; Untyped                                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                ;
++------------------------+----------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0 ;
++------------------------+----------------+---------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                    ;
++------------------------+----------------+---------------------------------------------------------+
+; LPM_WIDTHN             ; 3              ; Untyped                                                 ;
+; LPM_WIDTHD             ; 3              ; Untyped                                                 ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                                 ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                                 ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                 ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                                 ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                 ;
+; CBXI_PARAMETER         ; lpm_divide_3sl ; Untyped                                                 ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                 ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                 ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                            ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                          ;
++------------------------+----------------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1 ;
++------------------------+----------------+---------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                          ;
++------------------------+----------------+---------------------------------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                                                       ;
+; LPM_WIDTHD             ; 5              ; Untyped                                                       ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                       ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                       ;
+; CBXI_PARAMETER         ; lpm_divide_fbo ; Untyped                                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                ;
++------------------------+----------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod1 ;
++------------------------+----------------+---------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                          ;
++------------------------+----------------+---------------------------------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                                                       ;
+; LPM_WIDTHD             ; 32             ; Untyped                                                       ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                       ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                       ;
+; CBXI_PARAMETER         ; lpm_divide_25o ; Untyped                                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                ;
++------------------------+----------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div0 ;
++------------------------+----------------+---------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                          ;
++------------------------+----------------+---------------------------------------------------------------+
+; LPM_WIDTHN             ; 32             ; Untyped                                                       ;
+; LPM_WIDTHD             ; 8              ; Untyped                                                       ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                       ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                       ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                       ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                       ;
+; CBXI_PARAMETER         ; lpm_divide_ibo ; Untyped                                                       ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                       ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                       ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                    ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                  ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                  ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                ;
++------------------------+----------------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                                ;
++---------------------------------------+-------------------------------------------------------+
+; Name                                  ; Value                                                 ;
++---------------------------------------+-------------------------------------------------------+
+; Number of entity instances            ; 1                                                     ;
+; Entity Instance                       ; pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 3                                                     ;
+;     -- LPM_WIDTHB                     ; 3                                                     ;
+;     -- LPM_WIDTHP                     ; 6                                                     ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                                              ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                                    ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                                    ;
+;     -- USE_EAB                        ; OFF                                                   ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                                  ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                                    ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                                    ;
++---------------------------------------+-------------------------------------------------------+
+
+
++---------------------------------------------------------------------+
+; Port Connectivity Checks: "pratica1:U_PRATICA|mux_resultado:MUX_H3" ;
++-----------+-------+----------+--------------------------------------+
+; Port      ; Type  ; Severity ; Details                              ;
++-----------+-------+----------+--------------------------------------+
+; in0[5..4] ; Input ; Info     ; Stuck at VCC                         ;
+; in0[2..1] ; Input ; Info     ; Stuck at VCC                         ;
+; in0[6]    ; Input ; Info     ; Stuck at GND                         ;
+; in0[3]    ; Input ; Info     ; Stuck at GND                         ;
+; in0[0]    ; Input ; Info     ; Stuck at GND                         ;
+; in1[1..0] ; Input ; Info     ; Stuck at VCC                         ;
+; in1[6]    ; Input ; Info     ; Stuck at GND                         ;
+; in1[5]    ; Input ; Info     ; Stuck at VCC                         ;
+; in1[4]    ; Input ; Info     ; Stuck at GND                         ;
+; in1[3]    ; Input ; Info     ; Stuck at VCC                         ;
+; in1[2]    ; Input ; Info     ; Stuck at GND                         ;
++-----------+-------+----------+--------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 52                          ;
+; cycloneiii_lcell_comb ; 212                         ;
+;     arith             ; 64                          ;
+;         1 data inputs ; 10                          ;
+;         2 data inputs ; 15                          ;
+;         3 data inputs ; 39                          ;
+;     normal            ; 148                         ;
+;         0 data inputs ; 14                          ;
+;         1 data inputs ; 4                           ;
+;         2 data inputs ; 46                          ;
+;         3 data inputs ; 30                          ;
+;         4 data inputs ; 54                          ;
+;                       ;                             ;
+; Max LUT depth         ; 19.50                       ;
+; Average LUT depth     ; 15.83                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Mon May 25 23:43:16 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off pratica1 -c pratica1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 3 design units, including 1 entities, in source file pratica1.vhd
+    Info (12022): Found design unit 1: pacote_pratica1 File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 6
+    Info (12022): Found design unit 2: pratica1-rtl File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 61
+    Info (12023): Found entity 1: pratica1 File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 46
+Info (12021): Found 2 design units, including 1 entities, in source file output_files/top_level.vhd
+    Info (12022): Found design unit 1: top_level-rtl File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 20
+    Info (12023): Found entity 1: top_level File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 8
+Info (12021): Found 2 design units, including 1 entities, in source file dec7.vhd
+    Info (12022): Found design unit 1: dec7-rtl File: C:/UTFPR/Logica Reconfiguravel/dec7.vhd Line: 13
+    Info (12023): Found entity 1: dec7 File: C:/UTFPR/Logica Reconfiguravel/dec7.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file divisor.vhd
+    Info (12022): Found design unit 1: divisor-rtl File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 16
+    Info (12023): Found entity 1: divisor File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file exponenciador.vhd
+    Info (12022): Found design unit 1: exponenciador-rtl File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 16
+    Info (12023): Found entity 1: exponenciador File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file mux_resultado.vhd
+    Info (12022): Found design unit 1: mux_resultado-rtl File: C:/UTFPR/Logica Reconfiguravel/mux_resultado.vhd Line: 14
+    Info (12023): Found entity 1: mux_resultado File: C:/UTFPR/Logica Reconfiguravel/mux_resultado.vhd Line: 4
+Info (12127): Elaborating entity "top_level" for the top level hierarchy
+Info (12128): Elaborating entity "pratica1" for hierarchy "pratica1:U_PRATICA" File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 31
+Info (12128): Elaborating entity "divisor" for hierarchy "pratica1:U_PRATICA|divisor:U_DIV" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 67
+Info (12128): Elaborating entity "exponenciador" for hierarchy "pratica1:U_PRATICA|exponenciador:U_EXP" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 68
+Info (12128): Elaborating entity "mux_resultado" for hierarchy "pratica1:U_PRATICA|mux_resultado:MUX_D2" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 71
+Info (12128): Elaborating entity "mux_resultado" for hierarchy "pratica1:U_PRATICA|mux_resultado:MUX_H3" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 75
+Info (12128): Elaborating entity "dec7" for hierarchy "pratica1:U_PRATICA|dec7:DEC_H5" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 79
+Info (12128): Elaborating entity "dec7" for hierarchy "pratica1:U_PRATICA|dec7:DEC_H2" File: C:/UTFPR/Logica Reconfiguravel/pratica1.vhd Line: 83
+Info (278001): Inferred 8 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|divisor:U_DIV|Mod0" File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 28
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Mult0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 35
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Mod0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 30
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Mod2" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 39
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|divisor:U_DIV|Div0" File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 27
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Div1" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Mod1" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "pratica1:U_PRATICA|exponenciador:U_EXP|Div0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 37
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0" File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 28
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Mod0" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 28
+    Info (12134): Parameter "LPM_WIDTHN" = "3"
+    Info (12134): Parameter "LPM_WIDTHD" = "3"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_6kl.tdf
+    Info (12023): Found entity 1: lpm_divide_6kl File: C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_6kl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_5kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_5kh File: C:/UTFPR/Logica Reconfiguravel/db/sign_div_unsign_5kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_kee.tdf
+    Info (12023): Found entity 1: alt_u_div_kee File: C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_kee.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_t3c.tdf
+    Info (12023): Found entity 1: add_sub_t3c File: C:/UTFPR/Logica Reconfiguravel/db/add_sub_t3c.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_u3c.tdf
+    Info (12023): Found entity 1: add_sub_u3c File: C:/UTFPR/Logica Reconfiguravel/db/add_sub_u3c.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 35
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 35
+    Info (12134): Parameter "LPM_WIDTHA" = "3"
+    Info (12134): Parameter "LPM_WIDTHB" = "3"
+    Info (12134): Parameter "LPM_WIDTHP" = "6"
+    Info (12134): Parameter "LPM_WIDTHR" = "6"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf Line: 324
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/multcore.tdf Line: 283
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|lpm_add_sub:adder[0]", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.tdf Line: 78
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_8mg.tdf
+    Info (12023): Found entity 1: add_sub_8mg File: C:/UTFPR/Logica Reconfiguravel/db/add_sub_8mg.tdf Line: 23
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.tdf Line: 138
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|multcore:mult_core|mpar_add:padder|mpar_add:sub_par_add|lpm_add_sub:adder[0]", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/mpar_add.tdf Line: 78
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_9mg.tdf
+    Info (12023): Found entity 1: add_sub_9mg File: C:/UTFPR/Logica Reconfiguravel/db/add_sub_9mg.tdf Line: 23
+Info (12131): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0|altshift:external_latency_ffs", which is child of megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_mult:Mult0" File: c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mult.tdf Line: 352
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 30
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod0" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 30
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "32"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_25o.tdf
+    Info (12023): Found entity 1: lpm_divide_25o File: C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_25o.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/abs_divider_4dg.tdf
+    Info (12023): Found entity 1: abs_divider_4dg File: C:/UTFPR/Logica Reconfiguravel/db/abs_divider_4dg.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ske.tdf
+    Info (12023): Found entity 1: alt_u_div_ske File: C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_ske.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_8b9.tdf
+    Info (12023): Found entity 1: lpm_abs_8b9 File: C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_8b9.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 39
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod2" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 39
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "32"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0" File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 27
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|divisor:U_DIV|lpm_divide:Div0" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/divisor.vhd Line: 27
+    Info (12134): Parameter "LPM_WIDTHN" = "3"
+    Info (12134): Parameter "LPM_WIDTHD" = "3"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3sl.tdf
+    Info (12023): Found entity 1: lpm_divide_3sl File: C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_3sl.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div1" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_fbo.tdf
+    Info (12023): Found entity 1: lpm_divide_fbo File: C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_fbo.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/abs_divider_kbg.tdf
+    Info (12023): Found entity 1: abs_divider_kbg File: C:/UTFPR/Logica Reconfiguravel/db/abs_divider_kbg.tdf Line: 29
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_she.tdf
+    Info (12023): Found entity 1: alt_u_div_she File: C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_she.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_o99.tdf
+    Info (12023): Found entity 1: lpm_abs_o99 File: C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_o99.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod1" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Mod1" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 38
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "32"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12130): Elaborated megafunction instantiation "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div0" File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 37
+Info (12133): Instantiated megafunction "pratica1:U_PRATICA|exponenciador:U_EXP|lpm_divide:Div0" with the following parameter: File: C:/UTFPR/Logica Reconfiguravel/exponenciador.vhd Line: 37
+    Info (12134): Parameter "LPM_WIDTHN" = "32"
+    Info (12134): Parameter "LPM_WIDTHD" = "8"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ibo.tdf
+    Info (12023): Found entity 1: lpm_divide_ibo File: C:/UTFPR/Logica Reconfiguravel/db/lpm_divide_ibo.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/abs_divider_nbg.tdf
+    Info (12023): Found entity 1: abs_divider_nbg File: C:/UTFPR/Logica Reconfiguravel/db/abs_divider_nbg.tdf Line: 29
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_2ie.tdf
+    Info (12023): Found entity 1: alt_u_div_2ie File: C:/UTFPR/Logica Reconfiguravel/db/alt_u_div_2ie.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_r99.tdf
+    Info (12023): Found entity 1: lpm_abs_r99 File: C:/UTFPR/Logica Reconfiguravel/db/lpm_abs_r99.tdf Line: 25
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX3[1]" is stuck at VCC File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 14
+    Warning (13410): Pin "HEX3[5]" is stuck at VCC File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 14
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 14
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 3 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 10
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 10
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/UTFPR/Logica Reconfiguravel/output_files/top_level.vhd Line: 10
+Info (21057): Implemented 258 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 10 input pins
+    Info (21059): Implemented 42 output pins
+    Info (21061): Implemented 206 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 9 warnings
+    Info: Peak virtual memory: 4881 megabytes
+    Info: Processing ended: Mon May 25 23:43:25 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:18
+
+

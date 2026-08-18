@@ -1,0 +1,69 @@
+Respostas simulado bancos
+
+1)
+SELECT 
+    C.NOMECLIENTE AS "Cliente",
+    SUM(P.VALOR) AS "TotalPedidos",
+    V.NOMEVENDEDOR AS "Vendedor",
+    TO_CHAR(
+        TO_TIMESTAMP(AVG(EXTRACT(EPOCH FROM P.DATA))),
+        'HH24'
+    ) AS "horaMedia"
+FROM 
+    PEDIDO P
+JOIN 
+    CLIENTE C ON P.REFCLI = C.CODCLIENTE
+JOIN 
+    VENDEDOR V ON P.REFVEND = V.CODVENDEDOR
+WHERE 
+    EXTRACT(MONTH FROM P.DATA) = 6 -- Mês dos namorados (junho)
+    AND P.REFVEND IN (1, 4, 6)     -- Vendedores terceirizados
+GROUP BY 
+    C.CODCLIENTE, C.NOMECLIENTE, V.CODVENDEDOR, V.NOMEVENDEDOR
+ORDER BY 
+    C.NOMECLIENTE, SUM(P.VALOR) DESC;
+
+
+
+3)
+SELECT 
+		C.codcliente AS "codigo_cliente",
+		C.nomecliente AS "nome_cliente",
+		SUM(P.valor) AS totalPedidos,
+		MIN(EXTRACT(DAY FROM P.DATA)) AS PrimeiroDiaCompra,
+		FLOOR(AVG(EXTRACT(DAY FROM P.DATA))) AS DiaMedioCompra,
+		MAX(EXTRACT(DAY FROM P.DATA)) AS UltimoDiaCompra
+	FROM 
+		CLIENTE C
+	JOIN
+		pedido P ON C.codcliente = P.refcli
+	WHERE 
+		EXTRACT(MONTH FROM P.DATA) = 6
+	GROUP BY 
+		C.codcliente, C.nomecliente
+	ORDER BY
+		totalPedidos DESC;
+
+
+4)
+
+SELECT 
+    PR.NOMEPRODUTO,
+    COUNT(P.CODPEDIDO) AS PedidosFeitos,
+    COALESCE(SUM(P.VALOR), 0) AS ValorTotal,
+    CASE 
+        WHEN EXTRACT(MONTH FROM P.DATA) = 6 THEN 'Movimento do mês 06'
+        ELSE 'Movimento total'
+    END AS Descricao_Vendas
+FROM 
+    PRODUTO PR
+LEFT JOIN 
+    PEDIDO P ON PR.CODPRODUTO = P.REFPROD
+GROUP BY 
+    PR.NOMEPRODUTO, 
+    CASE 
+        WHEN EXTRACT(MONTH FROM P.DATA) = 6 THEN 'Movimento do mês 06'
+        ELSE 'Movimento total'
+    END
+ORDER BY 
+    PR.NOMEPRODUTO, PedidosFeitos DESC, ValorTotal DESC, Descricao_Vendas;

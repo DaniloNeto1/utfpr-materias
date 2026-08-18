@@ -1,0 +1,7 @@
+
+State Machine - |top_level|estado_atual
+Name estado_atual.CENTRIFUGA estado_atual.MOLHO estado_atual.ENXAGUE estado_atual.STAND_BY 
+estado_atual.STAND_BY 0 0 0 0 
+estado_atual.ENXAGUE 0 0 1 1 
+estado_atual.MOLHO 0 1 0 1 
+estado_atual.CENTRIFUGA 1 0 0 1 

@@ -1,0 +1,29 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity exponenciador is
+    generic(N : integer := 3);
+
+    port(
+        a         : in  unsigned(N-1 downto 0);
+        b         : in  unsigned(N-1 downto 0);
+
+        resultado : out unsigned(7 downto 0)
+    );
+end entity;
+
+architecture arc of exponenciador is
+
+    signal bmod3 : unsigned(N-1 downto 0);
+
+begin
+
+    bmod3 <= b mod 3;
+
+    resultado <=
+        to_unsigned(1, 8) when bmod3 = 0 else
+        resize(a, 8) when bmod3 = 1 else
+        resize(a * a, 8);
+
+end architecture;

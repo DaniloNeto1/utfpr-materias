@@ -1,0 +1,119 @@
+p2
+
+1.1) usando join
+
+SELECT 
+    S.id_source AS ID_FONTE, 
+    S.source_name AS FONTE, 
+    P.desc_protocol AS PROTOCOLO, 
+    P.format AS FORMATO
+FROM 
+    Protocol P
+LEFT JOIN 
+    Source S ON P.id_protocol = S.id_protocol
+ORDER BY 
+    S.source_name;
+
+1.2) usando produto cartesiano 
+
+
+SELECT 
+    S.id_source AS ID_FONTE, 
+    S.source_name AS FONTE, 
+    P.desc_protocol AS PROTOCOLO, 
+    P.format AS FORMATO
+FROM 
+    Protocol P, 
+    Source S
+WHERE 
+    P.id_protocol = S.id_protocol
+UNION
+SELECT 
+    NULL AS ID_FONTE, 
+    NULL AS FONTE, 
+    P.desc_protocol AS PROTOCOLO, 
+    P.format AS FORMATO
+FROM 
+    Protocol P
+WHERE 
+    NOT EXISTS (
+        SELECT 1 
+        FROM Source S 
+        WHERE P.id_protocol = S.id_protocol
+    )
+ORDER BY 
+    FONTE;
+
+
+2)
+
+SELECT
+    CASE 
+        WHEN p.id_point = 3 THEN 'Luminosidade'
+        WHEN p.id_point = 4 THEN 'Temperatura'
+        WHEN p.id_point = 9 THEN 'Humidade'
+    END AS grandeza,
+    p.desc_point AS descricao_ponto,
+    tp.desc_type AS descricao_tipo,
+    CASE 
+        WHEN p.id_point = 3 THEN ROUND(MAX(m.measured_data::decimal), 2)
+        WHEN p.id_point = 4 THEN ROUND(AVG(m.measured_data::decimal), 2)
+        WHEN p.id_point = 9 THEN ROUND(AVG(m.measured_data::decimal), 2)
+    END AS valormedido
+FROM Measure m
+JOIN Point p ON p.id_point = m.id_point
+JOIN TypePoint tp ON tp.id_type = p.id_type
+WHERE m.time_collect BETWEEN '2024-08-01' AND '2024-08-31'	
+GROUP BY p.id_point, p.desc_point, tp.desc_type
+HAVING 
+    (p.id_point = 3 AND MAX(m.measured_data) > 10) OR
+    (p.id_point = 4 AND AVG(m.measured_data) > 20) OR
+    (p.id_point = 9 AND AVG(m.measured_data) > 35)
+ORDER BY valormedido DESC;
+
+
+
+3)
+
+SELECT 
+    P.desc_protocol AS nome_protocolo,
+    COUNT(S.id_source) AS quantidade_utilizacoes
+FROM 
+    Protocol P
+LEFT JOIN 
+    Source S ON P.id_protocol = S.id_protocol
+	WHERE 
+    UPPER(P.desc_protocol) LIKE '%FIELD%'
+    AND UPPER(P.desc_protocol) NOT LIKE '%BUS%'
+GROUP BY 
+    P.id_protocol, P.desc_protocol
+ORDER BY 
+    quantidade_utilizacoes DESC;
+
+
+
+4)
+
+	SELECT
+		p.desc_point AS nome_ponto,
+		COUNT(m.id_measure) AS total_medicoes,
+		ROUND(AVG(m.measured_data::decimal), 2) AS media,
+		CASE
+			WHEN m.time_collect BETWEEN '2024-11-01' AND '2024-11-06' THEN 'Dias D'
+			ELSE 'Histórico'
+		END AS PerfilMedicao
+	FROM Measure m
+	JOIN Point p ON p.id_point = m.id_point
+	WHERE m.time_collect NOT BETWEEN '2024-11-01' AND '2024-11-06'
+	GROUP BY p.desc_point, PerfilMedicao
+	UNION ALL
+	SELECT
+		p.desc_point AS nome_ponto,
+		COUNT(m.id_measure) AS total_medicoes,
+		ROUND(AVG(m.measured_data::decimal), 2) AS media,
+		'Dias D' AS PerfilMedicao
+	FROM Measure m
+	JOIN Point p ON p.id_point = m.id_point
+	WHERE m.time_collect BETWEEN '2024-11-01' AND '2024-11-06'
+	GROUP BY p.desc_point
+	ORDER BY nome_ponto, total_medicoes DESC;

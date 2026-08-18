@@ -1,0 +1,25 @@
+# Compilados e binarios
+*.o
+*.obj
+*.exe
+*.class
+__pycache__/
+*.pyc
+
+# Editores/IDEs
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos temporarios
+*.tmp
+*~
+*.bak
+
+# Datasets/arquivos grandes (adicione manualmente se precisar excluir algo pesado)
+*.zip
+*.rar
+*.7z

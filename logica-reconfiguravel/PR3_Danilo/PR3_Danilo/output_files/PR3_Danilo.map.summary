@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Tue Jun 30 09:26:17 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : PR3_Danilo
+Top-level Entity Name : top_level
+Family : MAX 10
+Total logic elements : 137
+    Total combinational functions : 134
+    Dedicated logic registers : 91
+Total registers : 91
+Total pins : 55
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

@@ -1,0 +1,93 @@
+-- Criação da tabela pessoa, que será a superentidade de cliente e fornecedor
+CREATE TABLE pessoa (
+    id_pessoa SERIAL PRIMARY KEY, -- Identificador único para cada pessoa
+    nome VARCHAR(255) NOT NULL, -- Nome da pessoa
+    endereco VARCHAR(255) NOT NULL -- Endereço da pessoa
+);
+
+-- Criação da subentidade pessoaFisica, que herda de pessoa
+CREATE TABLE pessoaFisica (
+    id_pessoa_fisica SERIAL PRIMARY KEY, -- Identificador único para pessoa física
+    id_pessoa INT UNIQUE NOT NULL, -- Chave estrangeira referenciando pessoa
+    cpf VARCHAR(14) UNIQUE NOT NULL, -- CPF único para cada pessoa física
+    CONSTRAINT fk_pessoaFisica FOREIGN KEY (id_pessoa) REFERENCES pessoa(id_pessoa) ON DELETE CASCADE
+);
+
+-- Criação da subentidade pessoaJuridica, que herda de pessoa
+CREATE TABLE pessoaJuridica (
+    id_pessoa_juridica SERIAL PRIMARY KEY, -- Identificador único para pessoa jurídica
+    id_pessoa INT UNIQUE NOT NULL, -- Chave estrangeira referenciando pessoa
+    cnpj VARCHAR(18) UNIQUE NOT NULL, -- CNPJ único para cada pessoa jurídica
+    CONSTRAINT fk_pessoaJuridica FOREIGN KEY (id_pessoa) REFERENCES pessoa(id_pessoa) ON DELETE CASCADE
+);
+
+-- Criação da tabela fornecedor, que agora referencia pessoa
+CREATE TABLE fornecedor (
+    id_fornecedor SERIAL PRIMARY KEY, -- Identificador único do fornecedor
+    id_pessoa INT UNIQUE NOT NULL, -- Chave estrangeira referenciando pessoa
+    contato VARCHAR(255) NOT NULL, -- Informação de contato do fornecedor
+    CONSTRAINT fk_fornecedor_pessoa FOREIGN KEY (id_pessoa) REFERENCES pessoa(id_pessoa) ON DELETE CASCADE
+);
+
+-- Criação da tabela cliente, que agora referencia pessoa
+CREATE TABLE cliente (
+    id_cliente SERIAL PRIMARY KEY, -- Identificador único do cliente
+    id_pessoa INT UNIQUE NOT NULL, -- Chave estrangeira referenciando pessoa
+    email VARCHAR(100) UNIQUE NOT NULL, -- E-mail do cliente, único
+    telefone VARCHAR(20) NOT NULL, -- Telefone de contato do cliente
+    CONSTRAINT fk_cliente_pessoa FOREIGN KEY (id_pessoa) REFERENCES pessoa(id_pessoa) ON DELETE CASCADE
+);
+
+-- Criação da tabela produto, que armazena os itens disponíveis para compra e venda
+CREATE TABLE produto (
+    id_produto SERIAL PRIMARY KEY, -- Identificador único do produto
+    descricao VARCHAR(255) NOT NULL, -- Descrição do produto
+    preco_custo NUMERIC(10,2) NOT NULL, -- Preço de custo do produto
+    preco_venda NUMERIC(10,2) GENERATED ALWAYS AS (preco_custo * 1.7) STORED, -- Preço de venda calculado automaticamente
+    estoque INT NOT NULL, -- Quantidade de produtos disponíveis em estoque
+    id_fornecedor INT NOT NULL, -- Chave estrangeira referenciando fornecedor
+    CONSTRAINT fk_produto_fornecedor FOREIGN KEY (id_fornecedor) REFERENCES fornecedor(id_fornecedor) ON DELETE CASCADE
+);
+
+-- Criação da tabela pedido, que registra compras e vendas
+CREATE TABLE pedido (
+    id_pedido SERIAL PRIMARY KEY, -- Identificador único do pedido
+    tipo VARCHAR(10) CHECK (tipo IN ('Compra', 'Venda')) NOT NULL, -- Define se o pedido é uma compra ou venda
+    id_fornecedor INT NULL, -- Chave estrangeira para fornecedor (caso seja uma compra)
+    id_cliente INT NULL, -- Chave estrangeira para cliente (caso seja uma venda)
+    data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Data e hora do pedido, padrão é o momento da inserção
+    valor_total NUMERIC(10,2) NOT NULL, -- Valor total do pedido
+    status VARCHAR(20) CHECK (status IN ('Pendente', 'Concluído')) NOT NULL, -- Status do pedido
+    FOREIGN KEY (id_fornecedor) REFERENCES fornecedor(id_fornecedor) ON DELETE SET NULL, -- Caso um fornecedor seja deletado, os pedidos dele ficam com valor NULL
+    FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente) ON DELETE SET NULL -- Caso um cliente seja deletado, os pedidos dele ficam com valor NULL
+);
+
+-- Criação da tabela item_pedido, que armazena os produtos dentro de um pedido
+CREATE TABLE item_pedido (
+    id_item SERIAL PRIMARY KEY, -- Identificador único do item do pedido
+    id_pedido INT NOT NULL, -- Chave estrangeira referenciando pedido
+    id_produto INT NOT NULL, -- Chave estrangeira referenciando produto
+    quantidade INT NOT NULL, -- Quantidade do produto no pedido
+    preco_unitario NUMERIC(10,2) NOT NULL, -- Preço unitário do produto no pedido
+    FOREIGN KEY (id_pedido) REFERENCES pedido(id_pedido) ON DELETE CASCADE, -- Se o pedido for deletado, todos os itens associados são removidos
+    FOREIGN KEY (id_produto) REFERENCES produto(id_produto) ON DELETE RESTRICT -- Impede a exclusão de produtos que tenham registros em pedidos
+);
+
+-- Criação da tabela pagamento, que armazena informações de pagamento dos pedidos
+CREATE TABLE pagamento (
+    id_pagamento SERIAL PRIMARY KEY, -- Identificador único do pagamento
+    id_pedido INT NOT NULL, -- Chave estrangeira referenciando pedido
+    metodo_pagamento VARCHAR(20) CHECK (metodo_pagamento IN ('Pix', 'Cartão de Débito', 'Cartão de Crédito')) NOT NULL, -- Método de pagamento usado
+    status_pagamento VARCHAR(20) CHECK (status_pagamento IN ('Pendente', 'Aprovado', 'Recusado')) NOT NULL, -- Status do pagamento
+    FOREIGN KEY (id_pedido) REFERENCES pedido(id_pedido) ON DELETE CASCADE -- Se um pedido for deletado, seu pagamento associado também é removido
+);
+
+
+
+
+O que foi alterado:
+Criada a tabela pessoa, que armazena informações comuns como nome e endereco.
+Criadas as tabelas pessoaFisica e pessoaJuridica, cada uma vinculada a pessoa e contendo cpf e cnpj, respectivamente.
+fornecedor e cliente agora referenciam pessoa, permitindo que a mesma entidade seja tanto fornecedor quanto cliente, resolvendo o problema de restrições ao fornecedor querer comprar na loja.
+Com essa estrutura, qualquer pessoa pode ser tanto cliente quanto fornecedor sem conflitos no banco de dados.
+

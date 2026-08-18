@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?validation-md5-digest 068f7cb46de966a390db00aad62bd920?>
+<worksheet version="3.0.3" xmlns="http://schemas.mathsoft.com/worksheet30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ws="http://schemas.mathsoft.com/worksheet30" xmlns:ml="http://schemas.mathsoft.com/math30" xmlns:u="http://schemas.mathsoft.com/units10" xmlns:p="http://schemas.mathsoft.com/provenance10">
+	<pointReleaseData/>
+	<metadata>
+		<generator>Mathcad Professional 14.1</generator>
+		<userData>
+			<title/>
+			<description/>
+			<author>Desktop</author>
+			<company>Parametric Technology Corporation</company>
+			<keywords/>
+			<revisedBy>Desktop</revisedBy>
+		</userData>
+		<identityInfo>
+			<revision>2</revision>
+			<documentID>4D788372-9C5E-43A0-B309-011ABA53D194</documentID>
+			<versionID>A7F0A44F-CCF7-48EF-ABE6-AED513E530D6</versionID>
+			<parentVersionID>00000000-0000-0000-0000-000000000000</parentVersionID>
+			<branchID>00000000-0000-0000-0000-000000000000</branchID>
+		</identityInfo>
+	</metadata>
+	<settings>
+		<presentation>
+			<textRendering>
+				<textStyles>
+					<textStyle name="Normal">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Heading 1">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="14" font-weight="bold" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Heading 2">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="12" font-weight="bold" font-style="italic" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Heading 3">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="12" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Paragraph">
+						<blockAttr margin-left="0" margin-right="0" text-indent="21" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="List">
+						<blockAttr margin-left="14.25" margin-right="0" text-indent="-14.25" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Indent">
+						<blockAttr margin-left="108" margin-right="0" text-indent="inherit" text-align="left" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Title">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="center" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Times New Roman" font-charset="0" font-size="24" font-weight="bold" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+					<textStyle name="Subtitle" base-style="Title">
+						<blockAttr margin-left="0" margin-right="0" text-indent="inherit" text-align="center" list-style-type="inherit" tabs="inherit"/>
+						<inlineAttr font-family="Times New Roman" font-charset="0" font-size="18" font-weight="normal" font-style="normal" underline="false" line-through="false" vertical-align="baseline"/>
+					</textStyle>
+				</textStyles>
+			</textRendering>
+			<mathRendering equation-color="#000">
+				<operators multiplication="narrow-dot" derivative="derivative" literal-subscript="large" definition="colon-equal" global-definition="triple-equal" local-definition="left-arrow" equality="bold-equal" symbolic-evaluation="right-arrow"/>
+				<mathStyles>
+					<mathStyle name="Variables" font-family="Times New Roman" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="Constants" font-family="Times New Roman" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="User 1" font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="User 2" font-family="Courier New" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="User 3" font-family="Arial" font-charset="0" font-size="10" font-weight="bold" font-style="normal" underline="false"/>
+					<mathStyle name="User 4" font-family="Times New Roman" font-charset="0" font-size="10" font-weight="normal" font-style="italic" underline="false"/>
+					<mathStyle name="User 5" font-family="Times New Roman" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="User 6" font-family="Arial" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="User 7" font-family="Times New Roman" font-charset="0" font-size="10" font-weight="normal" font-style="normal" underline="false"/>
+					<mathStyle name="Math Text Font" font-family="Times New Roman" font-charset="0" font-size="14" font-weight="normal" font-style="normal" underline="false"/>
+				</mathStyles>
+				<dimensionNames mass="mass" length="length" time="time" current="current" thermodynamic-temperature="temperature" luminous-intensity="luminosity" amount-of-substance="substance" display="false"/>
+				<symbolics derivation-steps-style="vertical-insert" show-comments="false" evaluate-in-place="false"/>
+				<results numeric-only="true">
+					<general precision="3" show-trailing-zeros="false" radix="dec" complex-threshold="10" zero-threshold="15" imaginary-value="i" exponential-threshold="3"/>
+					<matrix display-style="auto" expand-nested-arrays="false"/>
+					<unit format-units="true" simplify-units="true" fractional-unit-exponent="false"/>
+				</results>
+			</mathRendering>
+			<pageModel show-page-frame="false" show-header-frame="false" show-footer-frame="false" header-footer-start-page="1" paper-code="1" orientation="portrait" print-single-page-width="false" page-width="612" page-height="792">
+				<margins left="86.4" right="86.4" top="86.4" bottom="86.4"/>
+				<header use-full-page-width="false"/>
+				<footer use-full-page-width="false"/>
+			</pageModel>
+			<colorModel background-color="#fff" default-highlight-color="#ffff80"/>
+			<language math="en" UI="en"/>
+		</presentation>
+		<calculation>
+			<builtInVariables array-origin="0" convergence-tolerance="0.001" constraint-tolerance="0.001" random-seed="1" prn-precision="4" prn-col-width="8"/>
+			<calculationBehavior automatic-recalculation="true" matrix-strict-singularity-check="false" optimize-expressions="false" exact-boolean="true" strings-use-origin="false" zero-over-zero="error">
+				<compatibility multiple-assignment="MC12" local-assignment="MC11"/>
+			</calculationBehavior>
+			<units>
+				<currentUnitSystem name="si" customized="false"/>
+			</units>
+		</calculation>
+		<editor view-annotations="false" view-regions="false">
+			<ruler is-visible="false" ruler-unit="in"/>
+			<grid granularity-x="6" granularity-y="6"/>
+		</editor>
+		<fileFormat image-type="image/png" image-quality="75" save-numeric-results="true" exclude-large-results="true" save-text-images="false" screen-dpi="96"/>
+		<miscellaneous>
+			<handbook handbook-region-tag-ub="21" can-delete-original-handbook-regions="true" can-delete-user-regions="true" can-print="true" can-copy="true" can-save="true" file-permission-mask="4294967295"/>
+		</miscellaneous>
+	</settings>
+	<regions>
+		<region region-id="6" left="36" top="69" width="45" height="16.5" align-x="59.25" align-y="78" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#80ffff" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pb">R</ml:id>
+					<ml:real>500</ml:real>
+				</ml:define>
+			</math>
+			<rendering item-idref="1"/>
+		</region>
+		<region region-id="19" left="240" top="69" width="44.25" height="16.5" align-x="262.5" align-y="78" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#00ff80" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pa">R</ml:id>
+					<ml:real>100</ml:real>
+				</ml:define>
+			</math>
+			<rendering item-idref="2"/>
+		</region>
+		<region region-id="7" left="36" top="99" width="75.75" height="22.5" align-x="59.25" align-y="114" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#80ffff" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pb">C</ml:id>
+					<ml:apply>
+						<ml:mult/>
+						<ml:real>159.1</ml:real>
+						<ml:apply>
+							<ml:pow/>
+							<ml:real>10</ml:real>
+							<ml:real>-9</ml:real>
+						</ml:apply>
+					</ml:apply>
+				</ml:define>
+			</math>
+			<rendering item-idref="3"/>
+		</region>
+		<region region-id="20" left="240" top="99" width="79.5" height="22.5" align-x="262.5" align-y="114" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#00ff80" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pa">C</ml:id>
+					<ml:apply>
+						<ml:mult/>
+						<ml:real>159.15</ml:real>
+						<ml:apply>
+							<ml:pow/>
+							<ml:real>10</ml:real>
+							<ml:real>-9</ml:real>
+						</ml:apply>
+					</ml:apply>
+				</ml:define>
+			</math>
+			<rendering item-idref="4"/>
+		</region>
+		<region region-id="9" left="36" top="146.25" width="150" height="31.5" align-x="61.5" align-y="162" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#80ffff" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define warning="WarnRedefinedUDScalar" xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pb">fc</ml:id>
+					<ml:eval placeholderMultiplicationStyle="default">
+						<ml:apply>
+							<ml:div/>
+							<ml:real>1</ml:real>
+							<ml:apply>
+								<ml:mult/>
+								<ml:apply>
+									<ml:mult/>
+									<ml:apply>
+										<ml:mult style="auto-select"/>
+										<ml:real>2</ml:real>
+										<ml:id xml:space="preserve">π</ml:id>
+									</ml:apply>
+									<ml:id xml:space="preserve" subscript="pb">R</ml:id>
+								</ml:apply>
+								<ml:id xml:space="preserve" subscript="pb">C</ml:id>
+							</ml:apply>
+						</ml:apply>
+						<result xmlns="http://schemas.mathsoft.com/math30">
+							<ml:real>2000.6906736881876</ml:real>
+						</result>
+					</ml:eval>
+				</ml:define>
+			</math>
+			<rendering item-idref="5"/>
+		</region>
+		<region region-id="21" left="240" top="146.25" width="120.75" height="31.5" align-x="264.75" align-y="162" show-border="false" show-highlight="true" is-protected="true" z-order="0" background-color="#00ff80" tag="">
+			<math optimize="false" disable-calc="false">
+				<ml:define xmlns:ml="http://schemas.mathsoft.com/math30">
+					<ml:id xml:space="preserve" subscript="pa">fc</ml:id>
+					<ml:eval placeholderMultiplicationStyle="default">
+						<ml:apply>
+							<ml:div/>
+							<ml:real>1</ml:real>
+							<ml:apply>
+								<ml:mult/>
+								<ml:apply>
+									<ml:mult/>
+									<ml:apply>
+										<ml:mult style="auto-select"/>
+										<ml:real>2</ml:real>
+										<ml:id xml:space="preserve">π</ml:id>
+									</ml:apply>
+									<ml:id xml:space="preserve" subscript="pa">R</ml:id>
+								</ml:apply>
+								<ml:id xml:space="preserve" subscript="pa">C</ml:id>
+							</ml:apply>
+						</ml:apply>
+						<ml:unitOverride>
+							<ml:apply>
+								<ml:pow/>
+								<ml:real>10</ml:real>
+								<ml:real>3</ml:real>
+							</ml:apply>
+						</ml:unitOverride>
+						<result xmlns="http://schemas.mathsoft.com/math30">
+							<ml:real>10.000310593270205</ml:real>
+						</result>
+					</ml:eval>
+				</ml:define>
+			</math>
+			<rendering item-idref="6"/>
+		</region>
+	</regions>
+	<binaryContent>
+		<item item-id="1">iVBORw0KGgoAAAANSUhEUgAAADwAAAAWCAYAAACcy/8iAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFySURBVFhH7ZbBdcMgDIa9SKbIzRNk
+CJ85eoaOwDScuomHUZGQsAA7NbWTUCeH/+UhDNYn/eB0XwDwTvoAn13vCjzBre+g6zIZVyx4
+vRxcY44GBolPFi4U6+E2qeezuOpwgL46HjtDm8ZxIxqtSYFIWAQGJUApRBlfB+bxxU48bkFz
+d5O8sDnRjYpjIb4KPNq+tMchCknvcg7bVKApV3X8BhPmluIF8PPOb/Y+rU3vxsIF6yKY7rgG
+zuPLHUYr9BbGOPeLqOKPcMN9DeYoYLVonl+TnKta4L0dxvV8OR1xhqvO2is67GHmhmCu6jaO
+7izjDJxWO26EFaKYX/TNUA5/w3OxGAKs5tbdUVHIXDEfr9wFlAPnqgufxVWH70ls68XVoxtQ
+vneyqVSWx3+CerA2AntJF2P1VKeKuZo74LnaCczj8wIrm+J5SiysgGksf+/aUjVwvDQSoPTS
+S+fa0g5L/099gJelPksN23WLtnf4FAL4ARCwn7qJ+VSAAAAAAElFTkSuQmCC</item>
+		<item item-id="2">iVBORw0KGgoAAAANSUhEUgAAADsAAAAWCAYAAAB+F+RbAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFMSURBVFhH5ZW9EYMwDIVZJFOkY4IM
+kZoyMzAC01BlE4ZxJCELnSzID87FMcV3oGf77CfJ0DShD4fBFWvFFWvFFWtlfrmFpm0gMHTX
+dMGvGU7puaYLnxnGpg19WcSGR47H8zwxxiWARpMiwHs0Q+bg3Gv6ssiYjfEAT5lTALayWBSJ
+lQdPl0XWLGWRMyNz9oLZ1gn9AGvWxh0XyNMlEPeMnpgds5fm2b6eWd192qzVJbAt0EKfy1hB
+ZDerF8l4TngvXdHIu5XNcmdz3K9vYM3ar650pKPPAybTsaKYHdJg0R0nw3PEJ8/TiaA2YVar
+szOBch6zh/2frukysAkfEomZwwzHf5rOKG3Aemm4ogeZ0JlzqiSZr9JsjNk4tRa+V2FWVRKr
+qFta7lBNZgVlKBkD5KtYEK7okbTxH+KKHscxyx8gotD7+AquWCV9eAAwjNrf3DeN2wAAAABJ
+RU5ErkJggg==</item>
+		<item item-id="3">iVBORw0KGgoAAAANSUhEUgAAAGUAAAAeCAYAAAA1mdDNAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIuSURBVGhD7ZfLkcMgDIbdSKrIzRWk
+iJx9TA1bgqtxMy6GBYGwAOFAbBx2VodvJtgKD/164OFHKSX0hYjSISJKh4goHSKi9MAyqWEY
+gPsionyfdVa3cVYv/D1ogVhD4TJe86hu8+rHz0lnDDUQricWxYxFlG8D/WRSTzeWTGnGqh6j
+bdwJ05LYgxDeRjKlL0yj16KJKL1AylgiCjQammra2NydY7tvAntMysCi7r4EbDWanmfvHPyc
+KawdXGXNGqN6rOR5CfiNgtdiTSCKrW3bgfAPPYninRw55jVPqUOYbwB/NkJuzhjezgSDE2Nn
+jRo2UWBCRuk/kSlblsTXy/gbgI4p6Zw8iZ0JXD+2Df6ov7woNgqOq/we68AjG8860JURdHxs
+10KUmjVK8aJA6SJ1rT1110bKvgON6C64oPxugdZKFDrnqaLAYp+Kkit9jXjnwOcUCrEJnt9j
+Oief0ZeKYqOK2bR2+H13EazntaK0yhQzL1OGg9qf8k5oJLFr2VMMNqrogbTDS7Knp0zRTkoi
+NSpjHB+LAkHpzm78cEILCEQxhOlODoKOX2wzNe99RDDv8inMl4ViwMFuf+gc7hl9HjsK9kv2
+kPt/TM7OzffRdwpDIgoPliiNOyBEDIqGm8LDx4cWqigURYPZ4COBRHzy7pyG9185KIobiyin
+UilKVIeDckVEgfF+YxXyVIviG13g9Ph6K4Ic4UD5ElohonRIoSjkSiylqTnlmSJchFK/Gv5e
+vbWjOR4AAAAASUVORK5CYII=</item>
+		<item item-id="4">iVBORw0KGgoAAAANSUhEUgAAAGoAAAAeCAYAAADEkotAAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJJSURBVGhD7ZfNkcMgDIXdyFaxt1Sw
+Rew5x60hJaSaNJNivJIWEVk8PCb+Y2d0+CZGBoH1hCDDMN7G4B8AjUF/QGPQH9AY9Ac0Bufz
++CRxhj8e1IadgnN5fo3DhdDngUXznYLzuX8QP6/2lXeW7RD0gReK25MOQR/I+URoO3bUkdAO
+uaTLgef6XfYXcZTYUf3DlwkWEr4M+sCWwOKlHFxmS3Jnvsf7fmfB6ytKBWeclglT2+23zH1D
+i08EGi/Xah5L757GvgT9D6VXdGbSQeqiWZQO6EUoDbwPyp3W6YOB/ovY90qLTwQczyIngebm
+biE/iEOgfvc7ioPCCUb4K63/L2LblqU+a/jxHLPcTpeItTHMD5IZGyg/SwrAmkUXQU1oqdHA
++n5NQiW8zxp+fMvcS8kP7MzWxF1JWcZB8KCAWWpBFciuySZl2yTeO0IJxmcNJJSda1Oh2Plh
+Qq1gNqjE1YmTk4DG1c6cxT5ZNPLlK8KhQkkGgo/h7b92kgLyt8uOYr8g+ydnBuAdnxY/ftcz
+ipEMtIuiyXrbZXNB5QD5pPIlENHq01OMp2d769sihoVhUi7MB+qt8MG/6b3NEjuu9tG10rEU
+CbqbA9ms3QdJLwi6hhafiFpfnWeu5LYAjQW0AF2MfjhnkQpps0YWmOzBdkAjQndUzo4knt0d
+ObtCqM2BRgQUSttJNNn6/BxCbQ40IrTm2tpuy2CuzyHULkAjQoXKGDGKd8QWN53gBTQiitIX
+HAo0IkKoc4HGgnRZEOL8OQVoDDrjNv4CfjXDN+LTNtAAAAAASUVORK5CYII=</item>
+		<item item-id="5">iVBORw0KGgoAAAANSUhEUgAAAMgAAAAqCAYAAAD21BQXAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARdSURBVHhe7Zo9btwwEIX3Ij7FptoD
+BL5CANeCi8BAupQ+gIs9i4utcgi3xla+gW/AcChSGlL8FUVZWr/iQ5aUzGHEeTNDSodnIQQA
+wA8EAkAECASACBAIABEgkEqezidx6C7ea2D/QCAVKHEcDhDIjhjW7HAS91f/PRwIpBJkkB1x
+PYvj+ap+564bBFIJBLJTLp2402KJAYFUAoHskau4P+etGQRSCQSyM2SZdaf2IAdkkDWAQPaJ
+WrfTWTx5rnEgkEogkL1yEUcIpDFyo9cfGeKod3fM26RLVWHBAW1iT9oPYu8LhnreuSfUL2mR
+cb1jeuag7lN9ksw5MIHQQ9GDqcEjDwbcNE/nblj7h046k7cUoWDK/aUTD9F+5qALCsQ/ZngO
+pYwCgSiAj5CDUXk5OGWfcY6XSL/+u1UySGIOJfQCUQ9Bpx6uRl5jZ2xoyulLurmTBytAvuFZ
+e9cpKdNQTR/qN+24QKQzd44Ypf1j8P4ed8zUHEoIZxArcrR25F7lgxg5iYcDUlQ+28BmlpyQ
+93OB+PpNOy4QQvraSftdQJwuPoHE5lBCUCCukSxckTXGu+jfGN8zqoOc1e+gISdMOafrzF6u
+ZFeO0+VVLe6YqTmUEBVIVoQZ6LNM7leSNsgg7Zj/bB/ccofTcg9iBJJZ1k/GXHwPQrjR39M2
+X0IGWTmDgHaQ0w1O5V17Coh6rWndB2cO9fekBULiqCuxUnMoQQuEBhwjy/Bg+Cbd7EfIIBm/
+0L/O/Z5r8dTW252rbtAGKknGdSeYs/H10u3s9yDcn7wikdG+dJMeGjM0h0LGDJIFE5JWpVKv
+JZ7xmmlDAGCvFApEopyeq5Jlgcm1ug0SAF/NQgLR7S8RCN+E2rbL4OMwovVyHX32ZXZkuYBs
+uy1mCoSVTVQDWiUVc1LVjpyELEDeZxG5OCceur5t4bR9nc+eTUNbYD6zBTJEPksAbhRuK44J
+1YJ0BKLbi2dAN5AYkEE2xwIl1oaguekM8vfzkwl1yp+PD88YtkD6Emj5/6t1sAE2zW0JREZg
+E+1/vryIx7c3JRT6TX0kDOv+CU4GbLT/qC8FwVoUCoS/L9laBJRzY05nMgSJJCwQdgKn2iyD
+8L1VDtHAYdtRGWSuQLYcoG6Q8gyyUUKfRfx6fbUE8vv9fXLPiF1i5Z/AmcCR6bhqQ+65Vzp/
+/GuFQjugmpsQCEXkIQs4TkaiIJHQ7x+PjwpzbYotkGmGiVAY2SenWGQrJ6sgg6zK7gXSOxrH
+dh7qM+UWZQ9qm2s29v5jyBz6+FWN+0875yKf2bhzZ2LxjFVjB8znZkqs9pjyRqIjvXUapRx3
+vGbaWdnHYi07IAcIpAQTvYcMxUqwybWSPYzDWnZAEgikBK/j6nZzgTSwA5JAICUo52TlDD8K
+dh1Xtf0na0nWsgOSQCAlaMftN9UEd0znJWON065lBySBQEpwo3cr1rIDkkAgJUAg3w4IJBt2
+/Nq0rFnLDsgBAgEgiBD/AbCxwmcpbaJaAAAAAElFTkSuQmCC</item>
+		<item item-id="6">iVBORw0KGgoAAAANSUhEUgAAAKEAAAAqCAYAAADbJjutAAAAAXNSR0IArs4c6QAAAARnQU1B
+AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAO8SURBVHhe7ZkxctswEEV1kZwiqXyA
+TK6QmdQaF5nMpEvpA7jQWVKoyiHSZlzlBrmBgg9h4dViCUoASVHWL54NLgmCAh8XS2mzOTwd
+CLkqbpCQJXGDhCyJGyRkSdwgGWf37rDZfvH3kctwg6QOBAwzRwkbkfnbhP8vYds9iIzDTNjG
+y6cwd9+ObZnD4iByHpSwn/37o5DuTjIOJewkyLdL81fuJGdBCdvBkhxrwgAzYQeUsB/M4QOE
+9HaScSjhBIT5o4SNoKCW5YQituO/mIQJ5eTeN16GzzVc2Ifv9fQ+4dx+OM469topGPmQDo6d
+KwOSt4kIciJTaIsL0YuQvXQf0NpPyA2KR4DNaFgy8zYSVZBtn/ZpWvuB+CenzYR01rUPCkjd
+sZswBs47dGHkOliZ7PY23DP5xUPT2g/khs2EJyl0TmHSUyKya/SHIBfQMaeeTFqeSyQ8px/I
+DSuhPcnasJN7r3hz08PqJBx7aiYhXBgz4cR0zKm974vVhMBdjs32mjMjmYYi+YS2eAAHht4N
+WvuBYwMd1NMixuoXE6kPRc49/pvjAdKuxE8uypLGnKXOJE3o+63vXbzniCepdB/Q2k9wg4Mo
+WcVsPAFaUInHC0hxQmq4wRqSCbPZTkbLTwYlJGfgBmu4Esp2EjKmZLTnllAX4CMpv8pAIV8t
+JzqIq4caAw/tPZclbrCGrPO6btRLc75xC0i4C+cX8VCL1orfUcwbnGTzqeWINbOal7nGuSXc
+YA2RMKMmtNgX6BLjAuLY6louxn6NkLan/EagWEUSzIROsMbQRF4bXJcI/+/H8QEY4u/3sr+V
+MC6ZE39O/RJHXnGDNdYqIbKJZK3nj4fN78ejjGgjBvn08QVJQhF1jnqwu2R4o7jBQVDnyY1a
+0xMdrkvfXMl0EHFQwvRZ7PKLbV3ndmHGQCakhCVu8NbYDjwQPz+fSvjna3lMxizHtd86W4kv
+Ic4qgtXlnn+NcoO3BLKLiGNvJsSDiGg/fjgi+wqMhEWmnAj7dmyz+D3iBm+FeEM1JssgJksz
+siC2Zd8JSUA5j4gsX5/gvL+CKPjf/XNl4OS6lZBSb08xxi3hBokhZUUgWUu/6eo38yiSznTn
+ssQYK8UNkhLJUjnTJml0psqZs1GQJcZYI26QlLiCyHaSJS6RaE8p4cRjrBE3SEqiICor6a9x
+sGzmGq1DkCXGWCNukJSIIBklQbEvIPJcwhJjrBE3SEqiBHqpnIElxlgjbpCUUML5cIPEgBpM
+lsG5arElxlgpbpCQxXg6/Afn11/VA+F28AAAAABJRU5ErkJggg==</item>
+	</binaryContent>
+</worksheet>

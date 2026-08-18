@@ -1,0 +1,26 @@
+-- 1) Aluno: DANILO PIETROBON NETO - RA: [SEU RA]
+-- 2) Circuito: Onda 4 e Quadrada (200Hz e 320Hz)
+-- 3) Link do vídeo: [INSERIR LINK YOUTUBE/DRIVE]
+-- 4) R escolhido: 1 kOhm (2R = 2 kOhm)
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+package pacote_pr2 is
+    -- Componente do Divisor de Clock Genérico
+    component divisor_clock is
+        generic ( max_count : integer );
+        port (
+            clk_in  : in  std_logic;
+            clk_out : out std_logic
+        );
+    end component;
+
+    -- Componente do Display de 7 Segmentos
+    component display_7seg is
+        port (
+            dado_in : in  std_logic_vector(3 downto 0);
+            seg_out : out std_logic_vector(6 downto 0)
+        );
+    end component;
+end package pacote_pr2;

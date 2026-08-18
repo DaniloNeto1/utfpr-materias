@@ -1,0 +1,32 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity mux_resultado is
+    port(
+        op : in std_logic;
+
+        div_h : in unsigned(3 downto 0);
+        div_t : in unsigned(3 downto 0);
+        div_u : in unsigned(3 downto 0);
+
+        exp_h : in unsigned(3 downto 0);
+        exp_t : in unsigned(3 downto 0);
+        exp_u : in unsigned(3 downto 0);
+
+        h : out unsigned(3 downto 0);
+        t : out unsigned(3 downto 0);
+        u : out unsigned(3 downto 0)
+    );
+end entity;
+
+architecture arc of mux_resultado is
+begin
+
+    h <= div_h when op = '0' else exp_h;
+
+    t <= div_t when op = '0' else exp_t;
+
+    u <= div_u when op = '0' else exp_u;
+
+end architecture;

@@ -1,0 +1,52 @@
+
+INSERT INTO Cliente VALUES
+('12345678901', 'João da Silva Sauro', '41999990001', NULL, NULL),
+('98765432100', 'Maria de Lurdes', '41999990002', '41999990003', NULL),
+('11122233344', 'Carlos Silva', '41999990004', '41999990005', '41999990006');
+
+
+INSERT INTO Funcionario (nome) VALUES
+('Ana Julia'),
+('Rogerio'),
+('Fernanda');
+
+
+INSERT INTO TipoFinanciamento (descricao) VALUES
+('Financiamento Tradicional'),
+('Leasing'),
+('Consórcio');
+
+
+INSERT INTO Funcionario_TipoFinanciamento VALUES
+(1, 1), -- Ana Julia -> Financiamento Tradicional
+(2, 2); -- Rogerio -> Leasing
+
+
+INSERT INTO Carro (modelo, cor, ano) VALUES
+('Corolla Cross', 'Preto', 2023),
+('Fiat Uno', 'Vermelho', 2011),
+('Mercedes-Benz CLA', 'Branco', 2024);
+
+
+INSERT INTO Financiamento (descricao_plano, num_parcelas, valor_parcela, cpf_cliente, id_tipo) VALUES
+('Plano A', 24, 1200.00, '12345678901', 1),
+('Plano B', 36, 850.00, '12345678910', 2),
+('Plano C', 12, 2200.00, '98765432110', 1);
+
+
+INSERT INTO Compra (data, valor, id_funcionario, cpf_cliente, id_carro) VALUES
+('2025-04-01', 95000.00, 3, '12345678901', 1),
+('2025-04-10', 78000.00, 3, '98765432100', 2),
+('2025-04-12', 210000.00, 3, '11122233344', 3);
+
+
+INSERT INTO PagamentoCompra VALUES
+(1, '2025-04-01', 32000.00),
+(1, '2025-05-01', 32000.00),
+(1, '2025-06-01', 31000.00),
+
+(2, '2025-04-10', 78000.00),
+
+(3, '2025-04-12', 70000.00),
+(3, '2025-05-12', 70000.00),
+(3, '2025-06-12', 70000.00);

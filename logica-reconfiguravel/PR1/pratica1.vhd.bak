@@ -1,0 +1,88 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity pratica1 is
+  generic(
+    N : integer := 3
+  );
+  port(
+    a    : in  std_logic_vector(N-1 downto 0);
+    b    : in  std_logic_vector(N-1 downto 0);
+    op   : in  std_logic;
+    seg1 : out std_logic_vector(6 downto 0);
+    seg0 : out std_logic_vector(6 downto 0)
+  );
+end entity;
+
+architecture arc of pratica1 is
+
+  constant M : integer := 2*N + 1;
+
+  signal sa : integer;
+  signal sb : integer;
+
+  signal result_div   : signed(M-1 downto 0);
+  signal result_exp   : signed(M-1 downto 0);
+  signal final_result : signed(M-1 downto 0);
+
+  signal div_by_zero_flag : std_logic;
+
+  function dec7(d : unsigned(3 downto 0))
+    return std_logic_vector is
+  begin
+    case d is
+      when "0000" => return "1000000";
+      when "0001" => return "1111001";
+      when "0010" => return "0100100";
+      when "0011" => return "0110000";
+      when "0100" => return "0011001";
+      when "0101" => return "0010010";
+      when "0110" => return "0000010";
+      when "0111" => return "1111000";
+      when "1000" => return "0000000";
+      when "1001" => return "0010000";
+      when others => return "0000001";
+    end case;
+  end function;
+
+  signal digit0 : unsigned(3 downto 0);
+  signal digit1 : unsigned(3 downto 0);
+
+begin
+
+  sa <= to_integer(unsigned(a));
+  sb <= to_integer(unsigned(b));
+
+  -- divisão
+  div_by_zero_flag <= '1' when sb = 0 else '0';
+
+  result_div <=
+      to_signed(0, M) when sb = 0 else
+      to_signed(sa / sb, M);
+
+  -- exponenciação
+  result_exp <=
+      to_signed(1, M) when (sb mod 3) = 0 else
+      to_signed(sa, M) when (sb mod 3) = 1 else
+      to_signed(sa * sa, M);
+
+  -- mux da operação
+  final_result <= result_div
+                  when op = '0'
+                  else result_exp;
+
+  -- separação decimal
+  digit1 <= to_unsigned(to_integer(final_result)/10, 4);
+  digit0 <= to_unsigned(to_integer(final_result) mod 10, 4);
+
+  -- displays
+  seg1 <= "0000001"
+          when (op='0' and div_by_zero_flag='1')
+          else dec7(digit1);
+
+  seg0 <= "0000001"
+          when (op='0' and div_by_zero_flag='1')
+          else dec7(digit0);
+
+end architecture;
