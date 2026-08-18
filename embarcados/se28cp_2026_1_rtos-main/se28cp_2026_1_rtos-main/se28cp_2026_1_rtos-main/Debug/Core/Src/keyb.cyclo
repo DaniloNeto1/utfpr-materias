@@ -1,4 +1,0 @@
-../Core/Src/keyb.c:16:6:HAL_GPIO_EXTI_Callback	2
-../Core/Src/keyb.c:24:13:debounce_callback	3
-../Core/Src/keyb.c:45:6:keyb_init	3
-../Core/Src/keyb.c:53:12:keyb_read	1

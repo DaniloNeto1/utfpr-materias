@@ -1,6 +1,0 @@
-../Core/Src/adc_rms.c:145:6:HAL_ADC_ConvHalfCpltCallback	2
-../Core/Src/adc_rms.c:185:6:HAL_ADC_ConvCpltCallback	2
-../Core/Src/adc_rms.c:208:7:adc_rms_get	2
-../Core/Src/adc_rms.c:264:6:adc_rms_pause	2
-../Core/Src/adc_rms.c:277:6:adc_rms_resume	2
-../Core/Src/adc_rms.c:288:6:task_adc_rms	4
